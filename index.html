@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Fernanda ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-space: #0a0e27;
+            --nebula-purple: #3d2463;
+            --cosmic-blue: #1a2f5a;
+            --star-white: #f0f4ff;
+            --accent-cyan: #4dd9ff;
+            --accent-violet: #b794f6;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--deep-space);
+            color: var(--star-white);
+            overflow-x: hidden;
+        }
+
+        /* ==================== PANTALLA DE INTRO ==================== */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(ellipse at center, #1a1442 0%, #050814 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+
+        #intro-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 2rem;
+            max-width: 800px;
+        }
+
+        .intro-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            color: var(--accent-cyan);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            animation: fadeInDown 2s ease;
+            text-shadow: 0 0 20px rgba(77, 217, 255, 0.5);
+        }
+
+        .intro-text {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            animation: fadeIn 2.5s ease 0.5s both;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .continue-btn {
+            font-family: 'Orbitron', sans-serif;
+            padding: 1rem 3rem;
+            font-size: 1rem;
+            background: transparent;
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: fadeIn 3s ease 1s both;
+        }
+
+        .continue-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-cyan);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .continue-btn:hover::before {
+            left: 0;
+        }
+
+        .continue-btn:hover {
+            color: var(--deep-space);
+            box-shadow: 0 0 30px rgba(77, 217, 255, 0.6);
+        }
+
+        /* ==================== ANIMACIÓN DE ESTRELLA FUGAZ ==================== */
+        .rocket-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1001;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            background: radial-gradient(circle at var(--star-x, 0%) var(--star-y, 0%), 
+                rgba(255, 255, 255, 0.3) 0%, 
+                transparent 30%);
+            transition: background 0.1s ease;
+        }
+
+        .rocket-container.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Flash de luz intensa */
+        @keyframes screenFlash {
+            0%, 100% {
+                background: transparent;
+            }
+            50% {
+                background: radial-gradient(ellipse at center, 
+                    rgba(255, 255, 255, 0.4) 0%, 
+                    rgba(77, 217, 255, 0.3) 20%,
+                    rgba(183, 148, 246, 0.2) 40%,
+                    transparent 70%);
+            }
+        }
+
+        .rocket-container.active {
+            animation: screenFlash 3s ease-in-out;
+        }
+
+        .rocket {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 0;
+            left: 0;
+            filter: drop-shadow(0 0 40px rgba(255, 255, 255, 1))
+                    drop-shadow(0 0 80px rgba(77, 217, 255, 0.8))
+                    drop-shadow(0 0 120px rgba(183, 148, 246, 0.6));
+        }
+
+        .rocket-container.active .rocket {
+            animation: shootingStar 3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+        }
+
+        @keyframes shootingStar {
+            0% {
+                top: 0%;
+                left: 0%;
+                transform: translate(-50%, -50%) scale(0.3);
+                opacity: 0;
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8))
+                        drop-shadow(0 0 40px rgba(77, 217, 255, 0.6));
+            }
+            10% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+                filter: drop-shadow(0 0 60px rgba(255, 255, 255, 1))
+                        drop-shadow(0 0 100px rgba(77, 217, 255, 1))
+                        drop-shadow(0 0 140px rgba(183, 148, 246, 0.8));
+            }
+            50% {
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(1.5);
+                filter: drop-shadow(0 0 80px rgba(255, 255, 255, 1))
+                        drop-shadow(0 0 140px rgba(77, 217, 255, 1))
+                        drop-shadow(0 0 200px rgba(183, 148, 246, 1))
+                        drop-shadow(0 0 260px rgba(255, 255, 255, 0.6));
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                left: 100%;
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+                filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.6))
+                        drop-shadow(0 0 60px rgba(77, 217, 255, 0.4));
+            }
+        }
+
+        .rocket svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .rocket-trail {
+            position: absolute;
+            width: 600px;
+            height: 8px;
+            background: linear-gradient(to right, 
+                rgba(255, 255, 255, 0.9),
+                rgba(77, 217, 255, 0.8) 20%,
+                rgba(183, 148, 246, 0.6) 50%,
+                rgba(77, 217, 255, 0.4) 80%,
+                transparent);
+            top: 10px;
+            left: 10px;
+            opacity: 0;
+            transform-origin: left center;
+            transform: rotate(45deg);
+            box-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.8),
+                0 0 40px rgba(77, 217, 255, 0.8),
+                0 0 60px rgba(183, 148, 246, 0.6),
+                0 0 80px rgba(255, 255, 255, 0.4);
+            filter: blur(2px);
+        }
+
+        .rocket-container.active .rocket-trail {
+            animation: starTrail 3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+        }
+
+        @keyframes starTrail {
+            0% {
+                opacity: 0;
+                transform: rotate(45deg) scaleX(0.3);
+                top: 0%;
+                left: 0%;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+                transform: rotate(45deg) scaleX(1.2);
+                top: 50%;
+                left: 50%;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: rotate(45deg) scaleX(0.5);
+                top: calc(100% - 10px);
+                left: calc(100% - 10px);
+            }
+        }
+
+        /* Partículas de la estrella */
+        .rocket-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, 
+                rgba(255, 255, 255, 1) 0%, 
+                rgba(77, 217, 255, 0.8) 40%, 
+                transparent 100%);
+            border-radius: 50%;
+            animation: particleFloat 1.5s ease-out forwards;
+            opacity: 0;
+            box-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px rgba(77, 217, 255, 0.6);
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        /* Destellos adicionales */
+        .star-sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 1);
+        }
+
+        .rocket-container.active .sparkle {
+            animation: sparkleAnim 0.6s ease-out forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+        }
+
+        /* ==================== PÁGINA PRINCIPAL ==================== */
+        #main-page {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 2s ease;
+        }
+
+        #main-page.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .space-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at top, #1a2f5a 0%, #0a0e27 50%, #000000 100%);
+            z-index: -2;
+        }
+
+        .nebula-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(61, 36, 99, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(26, 47, 90, 0.3) 0%, transparent 50%);
+            z-index: -1;
+            animation: nebulaFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes nebulaFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .stars-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .floating-star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ==================== CONTENIDO PRINCIPAL ==================== */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .message-text {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            line-height: 2;
+            margin-bottom: 2rem;
+            text-align: justify;
+            font-weight: 300;
+        }
+
+        .message-text strong {
+            color: var(--accent-cyan);
+            font-weight: 400;
+        }
+
+        .highlight {
+            color: var(--accent-violet);
+            font-style: italic;
+        }
+
+        /* ==================== METÁFORA DEL UNIVERSO ==================== */
+        .metaphor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .metaphor-card {
+            background: rgba(26, 47, 90, 0.2);
+            border: 1px solid rgba(77, 217, 255, 0.2);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .metaphor-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 40px rgba(77, 217, 255, 0.3);
+        }
+
+        .metaphor-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .metaphor-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .metaphor-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: rgba(240, 244, 255, 0.8);
+        }
+
+        /* ==================== MENSAJE FINAL ==================== */
+        .final-message {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: radial-gradient(circle at center, rgba(61, 36, 99, 0.3) 0%, transparent 70%);
+        }
+
+        .final-quote {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--accent-violet);
+            margin-bottom: 2rem;
+        }
+
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--accent-cyan);
+            margin-top: 3rem;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .intro-title {
+                letter-spacing: 0.2em;
+            }
+
+            .continue-btn {
+                padding: 0.8rem 2rem;
+                letter-spacing: 0.15em;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .message-text {
+                text-align: left;
+            }
+
+            .metaphor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==================== AUDIO (oculto) ==================== */
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== PANTALLA DE INTRO ==================== -->
+    <div id="intro-screen">
+        <div class="intro-stars" id="introStars"></div>
+        <div class="intro-content">
+            <h1 class="intro-title">Para Fernanda</h1>
+            <p class="intro-text">
+                En la inmensidad del universo, algunas conexiones trascienden el espacio y el tiempo.<br>
+                Esta es una de ellas.
+            </p>
+            <button class="continue-btn" id="continueBtn">Continuar</button>
+        </div>
+    </div>
+
+    <!-- ==================== ANIMACIÓN DE ESTRELLA FUGAZ ==================== -->
+    <div class="rocket-container" id="rocketContainer">
+        <div class="rocket-trail"></div>
+        <div class="star-sparkles" id="starSparkles"></div>
+        <div class="rocket-particles" id="rocketParticles"></div>
+        <div class="rocket">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Gradiente radial para el núcleo -->
+                    <radialGradient id="starCore" cx="50%" cy="50%">
+                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                        <stop offset="30%" style="stop-color:#ffffff;stop-opacity:1" />
+                        <stop offset="60%" style="stop-color:#4dd9ff;stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:#b794f6;stop-opacity:0" />
+                    </radialGradient>
+                    
+                    <!-- Gradiente para los rayos -->
+                    <linearGradient id="rayGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0" />
+                        <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- Aura exterior -->
+                <circle cx="50" cy="50" r="45" fill="url(#starCore)" opacity="0.3">
+                    <animate attributeName="r" values="45;50;45" dur="0.5s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.3;0.5;0.3" dur="0.5s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Aura media -->
+                <circle cx="50" cy="50" r="30" fill="url(#starCore)" opacity="0.6">
+                    <animate attributeName="r" values="30;35;30" dur="0.3s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Núcleo brillante -->
+                <circle cx="50" cy="50" r="15" fill="url(#starCore)">
+                    <animate attributeName="r" values="15;18;15" dur="0.2s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Núcleo central super brillante -->
+                <circle cx="50" cy="50" r="8" fill="#ffffff"/>
+                
+                <!-- Rayos principales (estrella de 8 puntas) -->
+                <g opacity="0.9">
+                    <!-- Rayo superior -->
+                    <rect x="48" y="5" width="4" height="40" fill="url(#rayGradient)" transform="rotate(0 50 50)"/>
+                    <!-- Rayo diagonal superior derecha -->
+                    <rect x="48" y="5" width="4" height="40" fill="url(#rayGradient)" transform="rotate(45 50 50)"/>
+                    <!-- Rayo derecha -->
+                    <rect x="48" y="5" width="4" height="40" fill="url(#rayGradient)" transform="rotate(90 50 50)"/>
+                    <!-- Rayo diagonal inferior derecha -->
+                    <rect x="48" y="5" width="4" height="40" fill="url(#rayGradient)" transform="rotate(135 50 50)"/>
+                    <!-- Rayo inferior -->
+                    <rect x="48" y="5" width="4" height="40" fill="url(#rayGradient)" transform="rotate(180 50 50)"/>
+                    <!-- Rayo diagonal inferior izquierda -->
+                    <rect x="48" y="5" width="4" height="40" fill="url(#rayGradient)" transform="rotate(225 50 50)"/>
+                    <!-- Rayo izquierda -->
+                    <rect x="48" y="5" width="4" height="40" fill="url(#rayGradient)" transform="rotate(270 50 50)"/>
+                    <!-- Rayo diagonal superior izquierda -->
+                    <rect x="48" y="5" width="4" height="40" fill="url(#rayGradient)" transform="rotate(315 50 50)"/>
+                </g>
+                
+                <!-- Rayos secundarios más cortos -->
+                <g opacity="0.6">
+                    <rect x="48" y="15" width="3" height="25" fill="url(#rayGradient)" transform="rotate(22.5 50 50)"/>
+                    <rect x="48" y="15" width="3" height="25" fill="url(#rayGradient)" transform="rotate(67.5 50 50)"/>
+                    <rect x="48" y="15" width="3" height="25" fill="url(#rayGradient)" transform="rotate(112.5 50 50)"/>
+                    <rect x="48" y="15" width="3" height="25" fill="url(#rayGradient)" transform="rotate(157.5 50 50)"/>
+                    <rect x="48" y="15" width="3" height="25" fill="url(#rayGradient)" transform="rotate(202.5 50 50)"/>
+                    <rect x="48" y="15" width="3" height="25" fill="url(#rayGradient)" transform="rotate(247.5 50 50)"/>
+                    <rect x="48" y="15" width="3" height="25" fill="url(#rayGradient)" transform="rotate(292.5 50 50)"/>
+                    <rect x="48" y="15" width="3" height="25" fill="url(#rayGradient)" transform="rotate(337.5 50 50)"/>
+                </g>
+                
+                <!-- Animación de rotación para los rayos -->
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 50 50"
+                    to="360 50 50"
+                    dur="3s"
+                    repeatCount="indefinite"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- ==================== AUDIO ==================== -->
+    <audio id="backgroundMusic" loop>
+        <!-- REEMPLAZA ESTE SRC CON LA RUTA DE TU CANCIÓN -->
+        <source src="Morat - Aprender A Quererte - MoratVEVO.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ==================== PÁGINA PRINCIPAL ==================== -->
+    <div id="main-page">
+        <!-- Fondos animados -->
+        <div class="space-background"></div>
+        <div class="nebula-layer"></div>
+        <div class="stars-field" id="starsField"></div>
+
+        <div class="main-content">
+            <!-- SECCIÓN 1: Mensaje Principal -->
+            <section id="section1">
+                <h2 class="section-title">Un Mensaje del Corazón</h2>
+                <p class="message-text">
+                    Fernanda, en este vasto universo de posibilidades, quiero que sepas algo importante. 
+                    Sí, hay sentimientos, <strong>sentimientos reales y profundos</strong>, que nacieron sin permiso y 
+                    que habitan en algún rincón de mi pecho.
+                </p>
+                <p class="message-text">
+                    Pero más allá de lo que pueda sentir, lo que verdaderamente importa es <span class="highlight">lo que representas en mi vida</span>. 
+                    Eres una persona extraordinaria, llena de luz, de risas, de esa energía que hace que todo sea mejor cuando estás cerca.
+                </p>
+                <p class="message-text">
+                    <strong>Te quiero muchísimo</strong>. No de una forma que busque cambiarte o presionarte, sino de esa forma pura que 
+                    valora cada momento compartido, cada conversación, cada risa. <span class="highlight">Tu amistad es un tesoro que cuido 
+                    con todo mi ser</span>.
+                </p>
+                <p class="message-text">
+                    Gracias por ser quien eres. Gracias por tu presencia, por tu confianza, por cada instante en el que nuestros caminos 
+                    se cruzan. Eres valiosa. Eres importante. <strong>Y siempre tendrás en mí a un amigo sincero</strong>.
+                </p>
+            </section>
+
+            <!-- SECCIÓN 2: Metáfora del Universo -->
+            <section id="section2">
+                <h2 class="section-title">Nuestra Constelación</h2>
+                <p class="message-text" style="text-align: center; margin-bottom: 3rem;">
+                    Como en el universo, cada elemento tiene su significado, su propósito y su belleza.
+                </p>
+                
+                <div class="metaphor-grid">
+                    <div class="metaphor-card">
+                        <span class="metaphor-icon">✨</span>
+                        <h3 class="metaphor-title">Estrellas</h3>
+                        <p class="metaphor-description">
+                            Cada momento compartido es una estrella que ilumina mi memoria. 
+                            Conversaciones, risas, silencios cómodos... todas brillan eternamente.
+                        </p>
+                    </div>
+
+                    <div class="metaphor-card">
+                        <span class="metaphor-icon">🌌</span>
+                        <h3 class="metaphor-title">Órbitas</h3>
+                        <p class="metaphor-description">
+                            Nuestros caminos se cruzan en esta inmensidad. No por casualidad, 
+                            sino porque hay una conexión genuina que nos acerca.
+                        </p>
+                    </div>
+
+                    <div class="metaphor-card">
+                        <span class="metaphor-icon">🌟</span>
+                        <h3 class="metaphor-title">Constelaciones</h3>
+                        <p class="metaphor-description">
+                            La amistad verdadera forma patrones que perduran. 
+                            Como las constelaciones, nuestra amistad permanece, firme y hermosa.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: Mensaje Final -->
+            <section id="section3" class="final-message">
+                <p class="final-quote">
+                    "En un universo de millones de estrellas,<br>
+                    algunas brillan con una luz especial.<br>
+                    Tú eres una de ellas."
+                </p>
+                <p class="message-text">
+                    Que esta página sea un recordatorio de que eres apreciada, valorada y querida. 
+                    Que siempre encuentres en mí un apoyo sincero, una amistad leal y un cariño que no exige nada más 
+                    que verte feliz.
+                </p>
+                <p class="signature">
+                    Con todo mi cariño y respeto,<br>
+                    ANDER💫
+                </p>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // ==================== CREAR ESTRELLAS EN LA INTRO ====================
+        const introStars = document.getElementById('introStars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            introStars.appendChild(star);
+        }
+
+        // ==================== BOTÓN CONTINUAR ====================
+        const continueBtn = document.getElementById('continueBtn');
+        const introScreen = document.getElementById('intro-screen');
+        const rocketContainer = document.getElementById('rocketContainer');
+        const mainPage = document.getElementById('main-page');
+        const audio = document.getElementById('backgroundMusic');
+
+        continueBtn.addEventListener('click', function() {
+            // Reproducir música
+            audio.play().catch(err => {
+                console.log('No se pudo reproducir el audio automáticamente:', err);
+            });
+
+            // Mostrar animación de la estrella fugaz
+            rocketContainer.classList.add('active');
+            
+            // Crear partículas y destellos
+            createShootingStarEffects();
+
+            // Después de 2 segundos, ocultar intro
+            setTimeout(() => {
+                introScreen.classList.add('hidden');
+            }, 2000);
+
+            // Después de 3 segundos, mostrar página principal
+            setTimeout(() => {
+                mainPage.classList.add('visible');
+                createStarsField();
+                observeSections();
+            }, 3000);
+        });
+
+        // ==================== CREAR EFECTOS DE ESTRELLA FUGAZ ====================
+        function createShootingStarEffects() {
+            const particlesContainer = document.getElementById('rocketParticles');
+            const sparklesContainer = document.getElementById('starSparkles');
+            
+            // Crear partículas que siguen la estrella
+            const particleCount = 60;
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    // Posición aleatoria en la trayectoria
+                    const progress = i / particleCount;
+                    const randomX = Math.random() * 300 - 150;
+                    const randomY = Math.random() * 300 - 150;
+                    
+                    particle.style.setProperty('--tx', randomX + 'px');
+                    particle.style.setProperty('--ty', randomY + 'px');
+                    particle.style.left = (progress * 100) + '%';
+                    particle.style.top = (progress * 100) + '%';
+                    particle.style.animationDelay = (Math.random() * 0.3) + 's';
+                    
+                    particlesContainer.appendChild(particle);
+                    
+                    // Eliminar partícula después de la animación
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 2000);
+                }, i * 30);
+            }
+            
+            // Crear destellos brillantes
+            const sparkleCount = 25;
+            for (let i = 0; i < sparkleCount; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    
+                    sparkle.style.left = (Math.random() * 100) + '%';
+                    sparkle.style.top = (Math.random() * 100) + '%';
+                    sparkle.style.animationDelay = (Math.random() * 0.5) + 's';
+                    
+                    sparklesContainer.appendChild(sparkle);
+                    
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 1000);
+                }, i * 80);
+            }
+        }
+
+        // ==================== CREAR CAMPO DE ESTRELLAS ====================
+        function createStarsField() {
+            const starsField = document.getElementById('starsField');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'floating-star';
+                star.style.width = Math.random() * 2 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 10 + 's';
+                star.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                starsField.appendChild(star);
+            }
+        }
+
+        // ==================== ANIMACIÓN AL HACER SCROLL ====================
+        function observeSections() {
+            const sections = document.querySelectorAll('section');
+            
+            const options = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, options);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        // ==================== PARALLAX SUAVE EN NEBULOSA ====================
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const nebula = document.querySelector('.nebula-layer');
+            if (nebula) {
+                nebula.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
